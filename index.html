@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f4"><meta name="description" content="Review and correct MHRA style in your Word documents, entirely on your own device."><title>MHRA Style &amp; Formatting Checker</title>
+<style>
+:root{color-scheme:light;--ink:#212522;--muted:#68716b;--border:#dfe3dd;--paper:#fff;--bg:#f7f7f4;--teal:#275b4b;--teal-dark:#194336;--tint:#eaf1ed;--radius:12px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #70a993;outline-offset:3px}main{max-width:1190px;margin:auto;padding:50px 28px 30px}header{display:flex;gap:17px;align-items:flex-start;margin-bottom:31px}.mark{height:47px;width:47px;flex:none;display:grid;place-items:center;border:1px solid #cfdacf;border-radius:10px;color:var(--teal);background:var(--tint);font-family:Georgia,serif;font-size:32px;line-height:1}h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;line-height:1.12;margin:0 0 8px}header p{color:var(--muted);margin:0;font-size:15px}.upload{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:17px 19px;display:flex;align-items:center;gap:17px;box-shadow:0 1px 2px #20282007}.upload.dragging{border-color:var(--teal);background:var(--tint);outline:2px dashed var(--teal)}.upload-label{min-width:0;flex:1}.file-title{font-weight:650;word-break:break-word}.subtle{font-size:12px;color:var(--muted)}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;font-weight:650;min-height:41px;padding:9px 15px;white-space:nowrap}.primary{background:var(--teal);color:white;border:1px solid var(--teal)}.primary:hover:not(:disabled){background:var(--teal-dark)}.secondary{background:white;color:var(--teal-dark);border:1px solid #cbd8d0}.secondary:hover:not(:disabled){background:var(--tint)}.textbtn{border:0;background:transparent;color:var(--teal);padding:4px 0;font-weight:600}.textbtn:hover{text-decoration:underline}.actionsline{display:flex;align-items:center;gap:14px;margin:9px 4px 24px;font-size:13px;flex-wrap:wrap}.actionsline .privacy{margin-left:auto;color:var(--muted)}.message{padding:11px 15px;margin:10px 0;background:#fdf0ee;color:#883f36;border:1px solid #e7c5c0;border-radius:8px;font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:19px;align-items:start}.panel{border:1px solid var(--border);border-radius:var(--radius);background:white;overflow:hidden;box-shadow:0 1px 2px #20282007}.panelhead{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}h2{font-size:17px;line-height:1.25;font-weight:650;margin:0}.panelhead p{margin:3px 0 0;font-size:12px;color:var(--muted)}.navbtns{display:flex;gap:6px;align-items:center}.navbtns .secondary{padding:5px 10px;min-height:32px}.navbtns span{font-size:12px;color:var(--muted)}#viewport{background:#eeefeb;min-height:435px;height:min(70vh,770px);overflow:auto;padding:22px;scrollbar-gutter:stable;position:relative}#viewport.empty{display:grid;place-items:center;text-align:center;background:white;min-height:365px;height:365px;color:var(--muted);font-size:14px}.empty-inner{max-width:280px}.empty-symbol{display:block;font-family:Georgia,serif;font-size:37px;color:#82948a;line-height:1;margin:0 auto 14px}.paper{width:100%;max-width:720px;min-height:720px;margin:0 auto;background:white;box-shadow:0 2px 8px #30352b13;border:1px solid #e1e3dd;padding:clamp(20px,5vw,58px);font:12pt/1.55 "Times New Roman",serif;color:#1b1d1b;overflow-wrap:anywhere}.paper p{white-space:pre-wrap;margin:0 0 11pt}.paper h1,.paper h2,.paper h3{margin:0 0 12pt;letter-spacing:0;font:inherit;font-weight:bold}.paper table{border-collapse:collapse;width:100%;margin:0 0 14px}.paper td{border:1px solid #d5d7d3;padding:5px;vertical-align:top}.paper td p{margin:0 0 4px}.paper img{max-width:100%;height:auto}.part-heading{font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#68716b;border-top:1px solid #dfe3dd;padding-top:12px;margin:24px 0 12px}.note-number{font:600 10pt Georgia,serif;float:left;min-width:22px;margin-right:4px}.note-block{font-size:10pt}.page-break{display:block;border-bottom:1px dashed #c8d0ca;margin:16px 0}.object-placeholder{font:11px system-ui;color:var(--muted);border:1px dashed #dce0db;background:#f8f9f6;padding:3px 6px}.finding{border:0;color:inherit;cursor:pointer;border-radius:2px;padding:0;background:var(--hit);box-shadow:inset 0 -1px var(--edge);box-decoration-break:clone;-webkit-box-decoration-break:clone}.finding:hover,.finding.selected{outline:2px solid var(--edge);outline-offset:1px}.foot{padding:10px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.downloadbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:14px 0 0}.downloadbar .primary{white-space:normal}.sidebar{padding:17px;position:sticky;top:12px}.sidebar h2{margin-bottom:11px}.filterlist{display:grid;gap:5px}.filter{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:white;text-align:left;line-height:1.2;font-size:13px;width:100%}.filter:hover{background:#f6f8f5}.filter.active{border-color:#91b4a3;background:var(--tint);font-weight:650}.swatch{width:13px;height:13px;border-radius:3px;background:var(--hit,#d1dbd3);border:1px solid var(--edge,#abb9ae);flex:none}.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}.switchrow{display:flex;gap:9px;align-items:flex-start;cursor:pointer;margin:9px 0;font-size:13px}.switchrow input{accent-color:var(--teal);height:16px;width:16px;flex:none;margin:2px 0}.switchrow strong{display:block}.switchrow small{font-size:11px;display:block;line-height:1.4;color:var(--muted)}.selectrow{display:grid;gap:4px;font-size:12px;color:var(--muted)}select{padding:7px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;width:100%}hr{border:0;border-top:1px solid var(--border);margin:15px 0}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px;font-size:13px;color:var(--muted)}.stat{border:1px solid var(--border);background:white;border-radius:6px;padding:5px 8px}.stat strong{color:var(--ink)}.stats .green strong{color:var(--teal)}.stats .amber strong{color:#8a5a00}.popover{border:1px solid #c8d4ca;border-radius:12px;box-shadow:0 12px 40px #26362930;background:white;position:fixed;z-index:4;padding:16px;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}.pop-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.pop-top strong{font-size:13px;display:flex;align-items:center;gap:6px}.close{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);padding:2px 4px}.popover h3{font-size:17px;line-height:1.3;margin:8px 0}.popover p{font-size:13px;margin:6px 0}.popover .source{font-size:11px;color:var(--muted)}.popover label{font-size:12px;font-weight:650;display:block;margin:9px 0 4px}.popover textarea{resize:vertical;width:100%;border:1px solid var(--border);border-radius:6px;padding:9px;min-height:62px;background:#fafbf9}.popover .original{font-family:Georgia,serif;white-space:pre-wrap;background:#f5f6f3;border:1px solid var(--border);border-radius:6px;padding:8px;max-height:120px;overflow:auto;overflow-wrap:anywhere}.pop-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}.pop-actions .primary,.pop-actions .secondary{font-size:13px;padding:7px 10px;min-height:36px}.other-list{display:grid;gap:5px}.other-list button{border:1px solid var(--border);background:#fff;border-radius:6px;text-align:left;padding:6px;font-size:12px;color:var(--teal)}.notice{padding:9px;background:#fff6db;border-radius:6px;color:#765624;font-size:12px}.review-list{margin-top:15px}.review-list summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--teal)}#list{max-height:230px;overflow:auto;margin-top:7px;display:grid;gap:4px}#list button{border:1px solid var(--border);border-radius:6px;background:white;padding:6px;text-align:left;display:flex;gap:7px;align-items:start;font-size:11px;color:var(--ink)}#list button:hover{background:var(--tint)}#list button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.rules-link{color:var(--teal)}footer{padding:26px 2px 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap}footer a{color:var(--teal);text-decoration:none}footer a:hover{text-decoration:underline}[hidden]{display:none!important}
+@media(max-width:760px){main{padding:30px 15px}header{gap:11px;margin-bottom:24px}.mark{width:38px;height:38px;font-size:27px}.workspace{grid-template-columns:1fr}.sidebar{grid-row:1;position:static}.filterlist{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{padding:13px}.actionsline .privacy{margin-left:0;flex-basis:100%}.upload{padding:13px;flex-wrap:wrap}.upload-label{flex-basis:130px}#viewport{padding:12px;height:65vh}.paper{padding:24px;min-height:600px}.panelhead{padding:13px}.downloadbar{flex-wrap:wrap}.review-list{display:none}}@media(max-width:380px){.upload .primary,.downloadbar .primary{width:100%}.filter{font-size:12px;padding:6px}.swatch{width:10px;height:10px}}
+</style></head>
+<body><main>
+<header><div class="mark" aria-hidden="true">¶</div><div><h1>MHRA Style &amp; Formatting Checker</h1><p>Review your document against MHRA style, make corrections, and download a clean Word file.</p></div></header>
+<section class="upload" id="dropZone" aria-label="Upload document"><input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><button class="primary" id="upload"><span aria-hidden="true">↑</span> Upload document</button><div class="upload-label"><div class="file-title" id="fileName">Choose a Word document or drag it here</div><div class="subtle" id="fileHint">Microsoft Word (.docx)</div></div><button class="textbtn" id="clear" hidden>Clear</button></section>
+<div class="actionsline"><button class="textbtn" id="example">Try an example</button><span class="privacy">Private: documents are processed entirely on your device.</span></div>
+<div id="error" class="message" role="alert" hidden></div>
+<div class="stats" id="stats" aria-live="polite" hidden></div>
+<div class="workspace">
+<div><section class="panel" aria-label="Document preview"><div class="panelhead"><div><h2>Document preview</h2><p id="hint">Click any highlighted passage to review it.</p></div><div class="navbtns" id="navigate" hidden><button class="secondary" id="prev" aria-label="Previous finding">←</button><span id="position">0 / 0</span><button class="secondary" id="next" aria-label="Next finding">→</button></div></div>
+<div id="viewport" class="empty"><div class="empty-inner"><span class="empty-symbol" aria-hidden="true">¶</span>Upload a Word document to review spelling, punctuation, quotations, citations, and formatting.</div></div>
+<div class="foot"><span>Preview is a reading layout, not exact Word pagination.</span><span id="status" role="status"></span></div></section>
+<div class="downloadbar"><button class="primary" id="download" disabled>↓ &nbsp; Download the edited document</button><span class="subtle">Clean .docx — only your accepted edits; no audit marks.</span><button class="secondary" id="undo" disabled>Undo last edit</button></div></div>
+<aside class="panel sidebar"><h2>Show findings</h2><div class="filterlist" id="filters" aria-label="Filter findings"></div><hr>
+<label class="switchrow"><input type="checkbox" id="hart"><span><strong>Include Hart’s Rules</strong><small>Supplementary Oxford-style checks</small></span></label>
+<label class="switchrow"><input type="checkbox" id="editorial" checked><span><strong>Editorial review</strong><small>Optional consistency and clarity alerts</small></span></label>
+<label class="selectrow">Spelling convention<select id="spelling"><option value="ize">British English · -ize</option><option value="ise">British English · -ise</option></select></label>
+<hr><p class="note">Findings are potential issues, not definitive errors. Verify quotations and references against their sources.</p>
+<details class="review-list" id="findingsDetails" hidden><summary>Finding list</summary><div id="list"></div></details><button class="textbtn" id="restore" hidden>Restore dismissed findings</button></aside>
+</div><footer><span>Free research utility · No accounts, uploads to a server, or tracking.</span><span><a href="https://www.mhra.org.uk/style/" target="_blank" rel="noopener">MHRA Style Guide, 4th edn</a> · <a href="https://academic.oup.com/pages/for-authors/books/the-book-publishing-process/writing-and-content-preparation/style-and-references" target="_blank" rel="noopener">Oxford style</a> · <a href="https://benfordeveloping.github.io/works-cited-generator/">Works Cited Generator</a></span></footer>
+</main>
+<section class="popover" id="popover" aria-label="Review selected finding" hidden><div id="popContent"></div></section>
+<script type="module">
+// ZIP32 reader/writer. Original compressed payloads are copied untouched; only modified XML is regenerated.
+const enc=new TextEncoder(),dec=new TextDecoder();
+const LIMIT=100*1024*1024;
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function crc32(buf){let c=0xffffffff;for(const x of buf)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function concat(arr){let n=arr.reduce((s,x)=>s+x.length,0),out=new Uint8Array(n),p=0;for(let a of arr){out.set(a,p);p+=a.length}return out}
+class Zip {
+ constructor(buffer){this.entries=new Map();if(!buffer)return;let u=new Uint8Array(buffer),v=new DataView(u.buffer,u.byteOffset,u.byteLength),e=-1;
+ for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(v.getUint32(i,true)===0x06054b50&&i+22+v.getUint16(i+20,true)===u.length){e=i;break}
+ if(e<0)throw Error('Open a Word .docx file (not a legacy .doc file or an encrypted document).');
+ let count=v.getUint16(e+10,true),p=v.getUint32(e+16,true);
+ if(count>10000||v.getUint16(e+4,true)||v.getUint16(e+6,true))throw Error('Unsupported or unusually large document archive.');
+ for(let i=0;i<count;i++){if(p+46>u.length||v.getUint32(p,true)!==0x02014b50)throw Error('Damaged document archive.');
+ let flag=v.getUint16(p+8,true),method=v.getUint16(p+10,true),time=v.getUint32(p+12,true),crc=v.getUint32(p+16,true),size=v.getUint32(p+20,true),length=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),offset=v.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl)),ext=v.getUint32(p+38,true);
+ p+=46+nl+el+cl;if(flag&1)throw Error('Encrypted documents are not supported. Save an unencrypted copy first.');
+ if(offset+30>u.length||v.getUint32(offset,true)!==0x04034b50)throw Error('Damaged archive entry.');
+ let start=offset+30+v.getUint16(offset+26,true)+v.getUint16(offset+28,true);if(start+size>u.length||length>LIMIT)throw Error('Unsupported large or damaged document component.');
+ this.entries.set(name,{name,method,time,crc,length,bytes:u.subarray(start,start+size),ext});
+ }}
+ async get(name){let e=this.entries.get(name);if(!e)return null;if(e.method===0)return e.bytes;if(e.method!==8)throw Error('Unsupported document compression.');
+ let reader=new Blob([e.bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[],n=0;
+ for(;;){let {done,value}=await reader.read();if(done)break;n+=value.length;if(n>e.length||n>LIMIT){await reader.cancel();throw Error('Document component is too large or invalid.')}parts.push(value)}
+ if(n!==e.length)throw Error('Damaged document component.');return concat(parts)}
+ async text(name){let a=await this.get(name);return a?dec.decode(a):null}
+ set(name,s){let bytes=typeof s==='string'?enc.encode(s):s;this.entries.set(name,{name,method:0,time:this.entries.get(name)?.time||0x00210000,crc:crc32(bytes),length:bytes.length,bytes,ext:0})}
+ export(){let locals=[],central=[],pos=0,cs=0;
+ for(let e of this.entries.values()){let name=enc.encode(e.name),h=new Uint8Array(30+name.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(8,e.method,true);v.setUint32(10,e.time,true);v.setUint32(14,e.crc,true);v.setUint32(18,e.bytes.length,true);v.setUint32(22,e.length,true);v.setUint16(26,name.length,true);h.set(name,30);locals.push(h,e.bytes);
+ let c=new Uint8Array(46+name.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint16(10,e.method,true);w.setUint32(12,e.time,true);w.setUint32(16,e.crc,true);w.setUint32(20,e.bytes.length,true);w.setUint32(24,e.length,true);w.setUint16(28,name.length,true);w.setUint32(38,e.ext||0,true);w.setUint32(42,pos,true);c.set(name,46);central.push(c);cs+=c.length;pos+=h.length+e.bytes.length}
+ let end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,this.entries.size,true);v.setUint16(10,this.entries.size,true);v.setUint32(12,cs,true);v.setUint32(16,pos,true);return new Blob([...locals,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+}
+
+const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main', X='http://www.w3.org/XML/1998/namespace';
+const kids=(n,k)=>Array.from(n?.children||[]).filter(x=>x.localName===k);
+const child=(n,k)=>kids(n,k)[0];
+const all=(n,k)=>Array.from(n?.getElementsByTagNameNS('*',k)||[]);
+const attr=(n,k)=>Array.from(n?.attributes||[]).find(x=>x.localName===k)?.value;
+const on=n=>n?!['0','false','off'].includes(attr(n,'val')):undefined;
+const number=(n,k)=>{const v=attr(n,k);return v==null?undefined:Number(v)};
+const tw=(n)=>typeof n==='number'&&isFinite(n)?n/20:undefined;
+const mag=(n)=>({magnitude:n||0});
+const parser=new DOMParser(),serializer=new XMLSerializer();
+function parse(s){const d=parser.parseFromString(s,'application/xml');if(d.querySelector('parsererror'))throw Error('Invalid Word XML.');return d}
+function rawStyle(p,r){let o={};const ind=child(p,'ind'),spacing=child(p,'spacing');let start=tw(number(ind,'left')??number(ind,'start'));if(start!==undefined)o.indentStart=mag(start);let first=tw(number(ind,'firstLine')),hang=tw(number(ind,'hanging'));if(first!==undefined||hang!==undefined)o.indentDelta=first??-hang;
+ let end=tw(number(ind,'right')??number(ind,'end')); if(end!==undefined)o.indentEnd=mag(end);for(const [key,prop] of [['before','spaceAbove'],['after','spaceBelow']]){let v=tw(number(spacing,key));if(v!==undefined)o[prop]=mag(v)}
+ let line=number(spacing,'line');if(line!==undefined)o.lineHeight=attr(spacing,'lineRule')==='auto'||!attr(spacing,'lineRule')?line/240:tw(line)+'pt';let j=attr(child(p,'jc'),'val');if(j)o.align=j==='both'?'justify':j==='start'?'left':j==='end'?'right':j;if(child(p,'numPr'))o.bullet=true;
+ for(let [k,p] of [['b','bold'],['i','italic'],['strike','strike'],['smallCaps','smallCaps'],['caps','caps']]){let v=on(child(r,k));if(v!==undefined)o[p]=v}
+ let u=child(r,'u');if(u)o.underline=attr(u,'val')!=='none';let sz=number(child(r,'sz'),'val');if(sz)o.size=sz/2;let color=attr(child(r,'color'),'val');if(color&&/^[0-9a-f]{6}$/i.test(color))o.color='#'+color;
+ let fonts=child(r,'rFonts'),font=attr(fonts,'ascii')||attr(fonts,'hAnsi');if(font)o.font=font;let base=attr(child(r,'vertAlign'),'val');if(base)o.baseline=base;
+ let hi=attr(child(r,'highlight'),'val');if(hi&&hi!=='none')o.originalHighlight=hi;
+ if(child(r,'vanish')&&on(child(r,'vanish')))o.hidden=true;return o}
+function styleMap(xml){const map=new Map();let defaults={};if(xml){let dd=child(xml.documentElement,'docDefaults'); defaults=rawStyle(child(child(dd,'pPrDefault'),'pPr'),child(child(dd,'rPrDefault'),'rPr'));
+ for(let st of all(xml,'style')){let id=attr(st,'styleId');if(!id)continue;let name=attr(child(st,'name'),'val')||id,base=attr(child(st,'basedOn'),'val');let s=rawStyle(child(st,'pPr'),child(st,'rPr')),h=/heading\s*([1-9])/i.exec(name)||/heading\s*([1-9])/i.exec(id);if(h)s.namedStyleType='HEADING_'+h[1];if(/^(title|subtitle)$/i.test(name))s.namedStyleType=name.toUpperCase();map.set(id,{base,s});if(attr(st,'default')==='1'&&attr(st,'type')==='paragraph')map.set('DEFAULT',{base:id,s:{}})}}
+ const resolve=(id,seen=new Set())=>{if(!id||seen.has(id)||!map.has(id))return {};seen.add(id);let x=map.get(id);return {...resolve(x.base,seen),...x.s}};
+ return {defaults,resolve}}
+function createEl(n,k){return n.ownerDocument.createElementNS(n.namespaceURI||W,(n.prefix||'w')+':'+k)}
+function setAttr(n,k,v){n.setAttributeNS(n.namespaceURI||W,(n.prefix||'w')+':'+k,String(v))}
+function prop(n,tag,first=false){let c=child(n,tag);if(!c){c=createEl(n,tag);if(first)n.insertBefore(c,n.firstChild);else n.append(c)}return c}
+function setText(node,value){node.textContent=value;if(/^\s|\s$/.test(value))node.setAttributeNS(X,'xml:space','preserve');else node.removeAttributeNS(X,'space')}
+function validText(value){return !/[\x00-\x08\x0A-\x1F\uFFFC]/.test(value)}
+function nearest(n,k){for(let x=n.parentElement;x;x=x.parentElement)if(x.localName===k)return x;return null}
+function ancestor(n,keys){for(let x=n.parentElement;x;x=x.parentElement)if(keys.includes(x.localName))return true;return false}
+function buildCollection(parts,styles,media=new Map()){let pars=[],streams=[],allRuns=[],noteNums={footnote:new Map(),endnote:new Map()},bodyRoots=[];
+ function stream(root,part,kind,label,segment=''){let g=[];streams.push(g);function walk(n,inTable=false){for(let el of Array.from(n.children||[])){if(el.localName==='p'){let pp=child(el,'pPr'),styleId=attr(child(pp,'pStyle'),'val');
+ let style={...styles.defaults,...styles.resolve('DEFAULT'),...styles.resolve(styleId),...rawStyle(pp,child(pp,'rPr'))};style.indentFirstLine=mag((style.indentStart?.magnitude||0)+(style.indentDelta||0));let p={el,part,kind,label,tab:'',segment,ordinal:pars.length+1,start:0,text:'',style,runs:[],refs:[],inTable,unsafe:ancestor(el,['sdt','del','ins','moveFrom','moveTo']),group:g,idx:g.length,block:false,bib:false,items:[]};g.push(p);pars.push(p);
+ function add(text,node,style,unsafe=false,obj=null){let a=p.text.length;p.text+=text;let item={start:a,end:p.text.length,text,node,style,unsafe,obj};p.items.push(item);if(node&&node.localName==='t'){p.runs.push(item);allRuns.push(item)}}
+ let fieldDepth=0;for(let run of all(el,'r')){if(nearest(run,'p')!==el||ancestor(run,['del','moveFrom']))continue;let fld=attr(child(run,'fldChar'),'fldCharType');if(fld==='begin')fieldDepth++;let rp=child(run,'rPr'),rs={...style,...styles.resolve(attr(child(rp,'rStyle'),'val')),...rawStyle(null,rp)},unsafe=!!fieldDepth||p.unsafe||ancestor(run,['ins','moveTo','sdt','fldSimple','hyperlink'])||!!child(run,'fldChar')||!!child(run,'instrText');if(ancestor(run,['hyperlink']))rs.link=true;if(fld==='end')fieldDepth=Math.max(0,fieldDepth-1);
+ for(let node of Array.from(run.children)){let k=node.localName;if(k==='t'){if(!rs.hidden)add(node.textContent,node,rs,unsafe)}
+ else if(k==='tab')add('\t',null,rs,true,{kind:'tab'});
+ else if(k==='br'||k==='cr')add('\n',null,rs,true,{kind:attr(node,'type')==='page'?'page':'break'});
+ else if(k==='noBreakHyphen')add('‑',null,rs,true);
+ else if(k==='softHyphen')add('\u00ad',null,rs,true);
+ else if(k==='footnoteReference'||k==='endnoteReference'){let type=k.startsWith('foot')?'footnote':'endnote',id=attr(node,'id'),map=noteNums[type];if(!map.has(id))map.set(id,map.size+1);p.refs.push({offset:p.text.length,id});add('\uFFFC',null,rs,true,{kind:'ref',type,id,num:map.get(id)})}
+ else if(k==='drawing'||k==='pict'||k==='object'){let blip=all(node,'blip')[0],vml=all(node,'imagedata')[0];let id=attr(blip,'embed')||attr(vml,'id');add('\uFFFC',null,rs,true,{kind:'object',url:media.get(part+'|'+id)})}
+ }}
+ }else if(['tbl','tr','tc','sdt','sdtContent','customXml'].includes(el.localName))walk(el,inTable||el.localName==='tbl')}}walk(root);
+ return g}
+ let body=child(parts.get('word/document.xml').documentElement,'body');if(!body)throw Error('Word document body missing.');bodyRoots.push(body);stream(body,'word/document.xml','body','Document');
+ for(let [part,xml] of parts){if(part==='word/document.xml')continue;let named=/word\/(footnotes|endnotes)\.xml/.exec(part);if(named){let type=named[1].slice(0,-1);for(let el of kids(xml.documentElement,type)){let id=attr(el,'id');if(attr(el,'type')||Number(id)<0)continue;let num=noteNums[type].get(id)||id;stream(el,part,'note',(type==='footnote'?'Footnote ':'Endnote ')+num,id)}}else if(/word\/(header|footer)\d*\.xml/.test(part))stream(xml.documentElement,part,part.includes('header')?'headers':'footers',part.includes('header')?'Header':'Footer',part)}
+ for(let g of streams){let counts=new Map();for(let p of g)if(p.kind==='body'&&!p.inTable&&!p.style.namedStyleType&&!p.style.bullet&&p.text.trim().split(/\s+/).length>=3){let k=Math.round(p.style.indentStart?.magnitude||0);counts.set(k,(counts.get(k)||0)+1)}let baseline=[...counts].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0]?.[0]||0,bib=false;for(let p of g){let t=p.text.replace(/\uFFFC/g,'').trim(),head=/^(bibliography|works cited|references|select bibliography|primary sources and secondary sources)$/i.test(t);if(p.kind==='body'&&head)bib=true;else if(bib&&/^HEADING_[12]$/.test(p.style.namedStyleType||'')&&/^(appendix|chapter\s+\d|index|conclusion)\b/i.test(t))bib=false;p.bib=bib&&!head;p.block=p.kind==='body'&&!p.bib&&!p.inTable&&!p.style.namedStyleType&&!p.style.bullet&&(p.style.indentStart?.magnitude||0)>=baseline+12&&p.style.indentFirstLine.magnitude>=(p.style.indentStart?.magnitude||0)-3&&t.split(/\s+/).length>=8}}
+ return {pars,streams,allRuns,noteNums,body,byEl:new Map(pars.map(p=>[p.el,p]))}}
+class WordDocument{
+ static async open(buffer,name){let zip=new Zip(buffer);if(!zip.entries.has('word/document.xml'))throw Error('This is not a Word .docx document.');let parts=new Map();for(let path of zip.entries.keys())if(/^word\/(document|footnotes|endnotes|header\d*|footer\d*)\.xml$/.test(path))parts.set(path,parse(await zip.text(path)));let st=await zip.text('word/styles.xml'),media=new Map(),urls=[];for(let [part] of parts){let rels=await zip.text(part.replace(/([^/]+)$/, '_rels/$1.rels'));if(!rels)continue;for(let rel of all(parse(rels),'Relationship')){let id=attr(rel,'Id'),target=attr(rel,'Target');if(!target||attr(rel,'TargetMode')==='External'||!attr(rel,'Type')?.endsWith('/image'))continue;let path=new URL(target,'https://local.invalid/'+part).pathname.slice(1),ext=path.split('.').pop().toLowerCase(),mime=({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',bmp:'image/bmp'})[ext];if(!mime)continue;let bytes=await zip.get(path);if(bytes){let url=URL.createObjectURL(new Blob([bytes],{type:mime}));media.set(part+'|'+id,url);urls.push(url)}}}let d=new WordDocument(zip,parts,styleMap(st?parse(st):null),name);d.media=media;d.urls=urls;d.refresh();return d}
+ constructor(zip,parts,styles,name){this.zip=zip;this.parts=parts;this.styles=styles;this.name=name;this.dirty=new Set();this.refresh()}
+ refresh(){this.collection=buildCollection(this.parts,this.styles,this.media);return this.collection}
+ canEdit(p,a,b){if(p.unsafe||a<0||b<=a)return false;let r=p.items.filter(n=>n.start<b&&n.end>a);return r.length&&r.every(n=>n.node&&!n.unsafe)&&r.reduce((s,n)=>s+Math.min(b,n.end)-Math.max(a,n.start),0)===b-a}
+ replace(p,a,b,replacement){if(!this.canEdit(p,a,b))throw Error('This range contains protected fields, tracked changes, links, or embedded objects. Edit it in Word instead.');if(!validText(replacement))throw Error('Use plain text without line breaks.');
+ let old=p.text.slice(a,b);if(old===replacement)return false;let prefix=0,suffix=0;while(prefix<old.length&&prefix<replacement.length&&old[prefix]===replacement[prefix])prefix++;while(suffix<old.length-prefix&&suffix<replacement.length-prefix&&old[old.length-1-suffix]===replacement[replacement.length-1-suffix])suffix++;
+ let x=a+prefix,y=b-suffix,insert=replacement.slice(prefix,replacement.length-suffix),targets=p.items.filter(n=>n.node&&n.start<y&&n.end>x);
+ if(x===y){let n=p.items.find(n=>n.node&&!n.unsafe&&n.start<x&&n.end>=x)||p.items.find(n=>n.node&&!n.unsafe&&n.start===x);if(!n)throw Error('Cannot safely insert text at this location.');let i=x-n.start;setText(n.node,n.text.slice(0,i)+insert+n.text.slice(i));}
+ else for(let [i,n] of targets.entries()){let l=Math.max(x-n.start,0),r=Math.min(y-n.start,n.text.length);setText(n.node,n.text.slice(0,l)+(i===0?insert:'')+n.text.slice(r))}
+ this.dirty.add(p.part);this.refresh();return true}
+ // Only alter the indicated property; no wholesale conversion or reconstruction.
+ format(p,a,b,kind){if(!this.canEdit(p,a,b))throw Error('This range includes protected content.');if(kind==='italic'||kind==='roman'){
+ let nodes=p.items.filter(n=>n.node&&n.start<b&&n.end>a);for(let n of nodes){let run=n.node.parentElement;if(run.children.length>(child(run,'rPr')?2:1))throw Error('This run contains complex content; edit styling in Word.')}
+ for(let n of nodes){let run=n.node.parentElement,l=Math.max(a-n.start,0),r=Math.min(b-n.start,n.text.length);function clone(text){let c=run.cloneNode(true);setText(child(c,'t'),text);return c}
+ if(l>0)run.before(clone(n.text.slice(0,l)));let mid=clone(n.text.slice(l,r));run.before(mid);let rp=prop(mid,'rPr',true);setAttr(prop(rp,'i'),'val',kind==='italic'?'1':'0');if(r<n.text.length)run.before(clone(n.text.slice(r)));run.remove()}
+ }else if(kind==='indent'){let pp=prop(p.el,'pPr',true),ind=prop(pp,'ind');setAttr(ind,'left','360');setAttr(ind,'hanging','360');ind.removeAttributeNS(ind.namespaceURI,'firstLine')}
+ else throw Error('Unsupported formatting operation.');
+ this.dirty.add(p.part);this.refresh();return true}
+ dispose(){for(let u of this.urls||[])URL.revokeObjectURL(u)}
+ download(){for(let part of this.dirty)this.zip.set(part,serializer.serializeToString(this.parts.get(part)));return this.zip.export()}
+}
+function sampleDocument(){let zip=new Zip(),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');let paragraphs=[
+ ['Heading1','Reading and interpreting nineteenth-century prose'],
+ ['', 'Dr. Ellis argues that the color of the manuscript is important. The essay examines religion, politics and literature in the 19th century.'],
+ ['', 'On October 5, 1835, she wrote “the matter is not simple”. The text is carefully-written and has two  spaces here.'],
+ ['', 'The study takes place in the 1840’s, and discusses the years 1841-1849. A further 25% of the records were examined.'],
+ ['', 'The reading is documented in the following note.'],['Heading2','Bibliography'],
+ ['', 'Ellis, Margaret, An Introduction to Literary History (Oxford: Example Press, 2019).']];
+ let xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="'+W+'"><w:body>'+paragraphs.map(([style,t],i)=>'<w:p>'+(style?'<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>':'')+'<w:r><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>'+(i===4?'<w:r><w:footnoteReference w:id="1"/></w:r>':'')+'</w:p>').join('')+'<w:sectPr/></w:body></w:document>';
+ zip.set('[Content_Types].xml','<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+ zip.set('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ zip.set('word/_rels/document.xml.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+ zip.set('word/document.xml',xml);zip.set('word/footnotes.xml','<w:footnotes xmlns:w="'+W+'"><w:footnote w:id="1"><w:p><w:r><w:footnoteRef/></w:r><w:r><w:t>Margaret Ellis, An Introduction to Literary History (Example Press, 2019), p.42-45</w:t></w:r></w:p></w:footnote></w:footnotes>');
+ zip.set('word/styles.xml','<w:styles xmlns:w="'+W+'"><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:rPr><w:b/><w:sz w:val="32"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:rPr><w:b/><w:sz w:val="26"/></w:rPr></w:style></w:styles>');return zip.export()}
+
+/** MHRA Auditor 1.0 — personal Google Docs Workspace add-on.
+ * Independent, heuristic implementation of MHRA Style Guide, 4th edn (2024).
+ * Credit: Modern Humanities Research Association, CC BY-NC 4.0.
+ * https://www.mhra.org.uk/style/ | doi:10.59860/msg.b47db8a
+ * No external text processing. Uses Google Docs advanced service and CardService.
+ */
+const GUIDE='https://www.mhra.org.uk/style/';
+const MARK={red:0.99,green:0.88,blue:0.46};
+const PAGE=5, MAX_MARKS=600;
+const GROUPS=['All','Quotations','Punctuation','Spelling','Dates & numbers','Notes & citations','Bibliography','Typography & layout','Editorial review'];
+const BRITISH_PAIRS = `
+color colour
+favor favour
+honor honour
+labor labour
+neighbor neighbour
+harbor harbour
+flavor flavour
+odor odour
+rumor rumour
+humor humour
+behavior behaviour
+savior saviour
+splendor splendour
+vigor vigour
+valor valour
+clamor clamour
+rancor rancour
+candor candour
+endeavor endeavour
+rigor rigour
+armor armour
+parlor parlour
+mold mould
+smolder smoulder
+molt moult
+center centre
+theater theatre
+liter litre
+fiber fibre
+caliber calibre
+saber sabre
+specter spectre
+luster lustre
+defense defence
+offense offence
+pretense pretence
+analyze analyse
+paralyze paralyse
+catalyze catalyse
+traveling travelling
+traveled travelled
+traveler traveller
+travelers travellers
+canceling cancelling
+canceled cancelled
+labeling labelling
+labeled labelled
+modeling modelling
+modeled modelled
+modeler modeller
+leveling levelling
+leveled levelled
+signaling signalling
+signaled signalled
+counseling counselling
+counseled counselled
+counselor counsellor
+counselors counsellors
+fueling fuelling
+fueled fuelled
+jewelry jewellery
+jeweler jeweller
+worshiping worshipping
+worshiped worshipped
+worshiper worshipper
+kidnaping kidnapping
+kidnaped kidnapped
+marvelous marvellous
+marvelously marvellously
+favorable favourable
+favorably favourably
+unfavorable unfavourable
+unfavorably unfavourably
+favorite favourite
+favorites favourites
+honorable honourable
+honorably honourably
+dishonorable dishonourable
+colorful colourful
+colorless colourless
+humorless humourless
+neighborhood neighbourhood
+neighborhoods neighbourhoods
+behavioral behavioural
+behaviors behaviours
+willful wilful
+willfully wilfully
+willfulness wilfulness
+skillful skilful
+skillfully skilfully
+fulfill fulfil
+fulfillment fulfilment
+installment instalment
+distill distil
+etiology aetiology
+etiological aetiological
+anemia anaemia
+anemic anaemic
+anesthesia anaesthesia
+anesthetic anaesthetic
+pediatric paediatric
+pediatrics paediatrics
+monolog monologue
+plow plough
+plows ploughs
+plowed ploughed
+plowing ploughing
+skeptic sceptic
+skeptics sceptics
+skeptical sceptical
+skepticism scepticism
+cozy cosy
+cozier cosier
+coziest cosiest
+gray grey
+grayish greyish
+pajamas pyjamas
+mustache moustache
+mustaches moustaches
+omelet omelette
+omelets omelettes
+aluminum aluminium
+enrollment enrolment
+enroll enrol
+practiced practised
+practicing practising
+analyzes analyses
+analyzed analysed
+analyzing analysing
+paralyzed paralysed
+paralyzing paralysing
+catalyzed catalysed
+catalyzing catalysing
+checkbook chequebook
+checkbooks chequebooks
+airplane aeroplane
+airplanes aeroplanes
+defenses defences
+offenses offences
+diarrhea diarrhoea
+esophagus oesophagus
+hemorrhage haemorrhage
+paleontology palaeontology
+paleography palaeography
+archeology archaeology
+archeological archaeological
+woolen woollen
+woolens woollens
+defenseless defenceless
+`;
+const OXFORD_VERBS = `organize recognize realize summarize criticize characterize categorize normalize internalize externalize emphasize specialize standardize modernize civilize authorize apologize generalize minimize maximize prioritize sympathize sensitize traumatize scandalize relativize theorize systematize utilize visualize formalize idealize moralize rationalize naturalize personalize centralize decentralize secularize spiritualize evangelize baptize canonize memorize publicize popularize symbolize synthesize harmonize materialize immortalize legalize legitimize stabilize mobilize neutralize polarize industrialize colonize decriminalize hospitalize penalize capitalize socialize localize finalize randomize optimize jeopardize dramatize classicize memorialize digitize characterize recognize itemize epitomize alphabetize contextualize conceptualize dogmatize hypothesize synchronize typologize mechanize westernize americanize anglicize christianize institutionalize popularize politicize privatize atomize objectivize pluralize standardize stigmatize revitalize universalize philosophize lexicalize metabolize`;
+const RULES={};
+function rule_(id,group,ref,message){RULES[id]={group,ref,message};}
+// Registry: editorial checks are deliberately distinguished from MHRA requirements.
+[
+['Q01','Quotations','2.12–2.14','Running quotation exceeds 40 words: consider a displayed quotation.'],
+['Q02','Quotations','2.13','Outer quotation normally takes single quotation marks. Check nesting.'],
+['Q03','Quotations','2.13','Nested quotation normally takes double quotation marks.'],
+['Q04','Quotations','2.14','Displayed quotation appears to have enclosing quotation marks. Remove only the outer pair.'],
+['Q05','Quotations','2.14','Possible block quotation introduced by a comma: consider a complete lead-in ending in a colon. Not every comma is wrong.'],
+['Q06','Quotations','2.14','Possible displayed quotation interrupts an unfinished sentence. Recast the lead-in as a complete unit.'],
+['Q07','Quotations','2.14','Possible block quotation has first-line indentation. Check original paragraph divisions.'],
+['Q08','Quotations','2.14','Possible block quotation lacks space before it.'],
+['Q09','Quotations','2.14','Possible block quotation lacks space after it.'],
+['Q10','Quotations','2.14','Possible block quotation lacks normal terminal punctuation. Check the source.'],
+['Q11','Quotations','2.14','Possible standalone long quotation lacks left indentation.'],
+['Q12','Quotations','2.13','Check the full stop: integrated quoted fragments normally have the stop outside. A complete introduced sentence may retain it inside.'],
+['Q13','Quotations','2.12(d)','Mark an editorial omission in a quotation with bracketed ellipsis. Verify it is an omission, not original punctuation.'],
+['Q14','Quotations','2.13','Verse line division in a running quotation normally uses a spaced vertical bar.'],
+['Q15','Quotations','2.12–2.14','Unpaired curly quotation mark: check nesting, apostrophes or a quotation continued across paragraphs.'],
+['Q16','Quotations','2.14','Check double quotation marks inside a displayed quotation: the first level should normally be single.'],
+['Q17','Quotations','2.13','Possible punctuation before parenthetical citation: normally place sentence punctuation after the citation.'],
+['Q18','Quotations','2.14','Possible opening editorial interpolation in displayed quotation; consider moving explanation to lead-in.'],
+['Q19','Quotations','2.14','Possible long quotation in a footnote: normally move substantial quotations to main text.'],
+['Q20','Quotations','2.13','More than one verse divider in a quotation: review whether it should be displayed.'],
+['P01','Punctuation','2.7','Use a spaced em dash for parenthetical interruption.'],
+['P02','Punctuation','2.7','Use an unspaced en dash in a numerical range. Verify this is a range, not a minus sign or identifier.'],
+['P03','Punctuation','2.7','Check punctuation immediately adjacent to a dash.'],
+['P04','Punctuation','2.8','A comma immediately before a parenthetical opening bracket is normally unnecessary.'],
+['P05','Punctuation','2.10','Contractions ending with the last letter of the full word normally omit the full stop.'],
+['P06','Punctuation','2.10','Capital-letter acronyms normally omit full stops.'],
+['P07','Punctuation','2.10','Lower-case Latin abbreviations use full stops without internal spaces.'],
+['P08','Punctuation','2.10','Abbreviation normally requires a full stop and following space.'],
+['P09','Punctuation','2.10','Use the appropriate edition/editor abbreviation.'],
+['P10','Punctuation','4.3(e)','Personal initials normally have stops and intervening spaces. Verify this is a personal name.'],
+['P11','Punctuation','2.5','Possible missing serial comma in a list of three or more items; MHRA journal style normally includes it.'],
+['P12','Punctuation','2.3','Check apostrophe in possessive or plural.'],
+['P13','Punctuation','2.8','Check punctuation at the end of an integrated parenthesis.'],
+['P14','Punctuation','2.9–2.10','Consider spelling out this abbreviation in running prose if clearer.'],
+['P15','Punctuation','2.6','Adverb ending in -ly normally needs no hyphen before a participle/adjective.'],
+['P16','Punctuation','2.7','Use an em dash rather than a double hyphen in prose.'],
+['S01','Spelling','2.1','Possible non-British spelling. Preserve original sources and proper names.'],
+['S02','Spelling','2.1','Spelling differs from selected -ize/-ise house style.'],
+['S03','Spelling','2.1','Check noun/verb or computing context before changing the spelling.'],
+['S04','Spelling','2.1','This verb retains -ise in both spelling modes.'],
+['D01','Dates & numbers','5.1','Use day–month–year order, without a comma or ordinal suffix.'],
+['D02','Dates & numbers','5.1','Use an unadorned decade plural.'],
+['D03','Dates & numbers','5.1','Spell out century ordinals.'],
+['D04','Dates & numbers','5.1','Use c. followed by a space for approximate dates.'],
+['D05','Dates & numbers','5.1','Use between … and … or from … to … rather than a dash after these prepositions.'],
+['D06','Dates & numbers','5.2','Check range elision: within the same hundred retain two final digits.'],
+['D07','Dates & numbers','5.2','Four-digit ranges crossing a hundred normally retain both years in full.'],
+['D08','Dates & numbers','5.2','Numbers through 100 are normally written out in non-statistical prose; check exceptions for age, dates, references and measures.'],
+['D09','Dates & numbers','5.2','Numbers below 10,000 normally omit thousands separators outside tables.'],
+['D10','Dates & numbers','5.2','Numbers of 10,000 and above normally use comma grouping outside tables.'],
+['D11','Dates & numbers','5.1','Check era abbreviation: no full stops, normally small capitals, AD before a year; BC/BCE/CE/AH after.'],
+['D12','Dates & numbers','5.2','Numbers beginning a prose sentence should normally be written out.'],
+['D13','Dates & numbers','5.1','Month names in dates should be written in full.'],
+['D14','Dates & numbers','5.2','BCE ranges should retain both endpoints in full.'],
+['N01','Notes & citations','2.16','Footnote marker normally follows punctuation.'],
+['N02','Notes & citations','2.16','Footnote marker normally precedes a dash.'],
+['N03','Notes & citations','2.16','Footnote should normally end with a full stop.'],
+['N04','Notes & citations','7.3–7.4','Use p. for one page and pp. for page ranges.'],
+['N05','Notes & citations','7.3–7.4','Insert a space after the page abbreviation.'],
+['N06','Notes & citations','7.3–7.4','Page abbreviation normally includes a full stop.'],
+['N07','Notes & citations','7.4','Likely journal citation: include pp. before page extent (fourth edition).'],
+['N08','Notes & citations','7.4','Likely journal citation: verify issue number, if available.'],
+['N09','Notes & citations','7.4','Likely journal citation: supply DOI if one exists. Do not invent it.'],
+['N10','Notes & citations','6.2','Format DOI as lowercase doi: immediately followed by the identifier.'],
+['N11','Notes & citations','6.2','DOI normally uses identifier notation, not a resolver URL. Verify the identifier.'],
+['N12','Notes & citations','6.2','DOIs do not normally need an access date or angle brackets.'],
+['N13','Notes & citations','6.3','URL in reference should normally be enclosed in angle brackets.'],
+['N14','Notes & citations','6.3','URL citation needs an actual access date in square brackets; do not invent one.'],
+['N15','Notes & citations','7.3(a)','Fourth edition usually omits publication place; retain when historically or bibliographically useful.'],
+['N16','Notes & citations','7.12','Review abbreviated citation: ensure the first full reference and a clear short title where needed.'],
+['N17','Notes & citations','7.3–7.4','Possible citation missing a page number after the page abbreviation.'],
+['N18','Notes & citations','7.3(d)','Bible references use chapter and verse separated by a full stop and space; check the chosen house convention.'],
+['N19','Notes & citations','7.3(d)','Bible book number normally uses small-cap roman numerals; review manually.'],
+['N20','Notes & citations','7.13','Possible author–date citation: MHRA uses a colon before the locator. Check which citation system applies.'],
+['N21','Notes & citations','7.3–7.4','Possible cited title not italicized: check whether this is a book/journal title rather than an article or series.'],
+['N22','Notes & citations','7.3','Check ed. by / trans. by for editor or translator following the title.'],
+['N23','Notes & citations','7.4','Likely journal citation: use volume.issue rather than volume(issue) where appropriate.'],
+['N24','Notes & citations','7.7','Possible manuscript reference: review fol. / fols and archive/shelfmark details.'],
+['N25','Notes & citations','7.3','Check capitalization of volume/part labels and roman numerals against the source type.'],
+['N26','Notes & citations','7.3; 8.3','For more than three authors, give the first author followed by and others rather than et al. Verify author count.'],
+['B01','Bibliography','8.1–8.3','Possible bibliography entry has author in given-name-first order; check inversion.'],
+['B02','Bibliography','8.2','Possible alphabetization inconsistency between consecutive entries. Check particles, anonymous works and repeated authors.'],
+['B03','Bibliography','8.3','Check final punctuation of bibliography entry: MHRA examples normally omit a final full stop.'],
+['B04','Bibliography','8.3–8.4','Check bibliography hanging indent and consistency with your institution’s layout.'],
+['B05','Bibliography','8.3','Possible duplicate bibliography entry.'],
+['T01','Typography & layout','1.2','Repeated internal spaces: check whether intentional alignment is being simulated.'],
+['T02','Typography & layout','1.2','Tab character in prose: check whether paragraph layout should be used instead.'],
+['T03','Typography & layout','1.2','Possible manual spacing at paragraph start. Use paragraph formatting where appropriate.'],
+['T04','Typography & layout','2.12–2.13','Straight quote/apostrophe: review for typographic quotation marks.'],
+['T05','Typography & layout','2.12(d)','Use a consistent typographic bracketed ellipsis.'],
+['T06','Typography & layout','3.7','Check whether an established foreign phrase needs italics; context matters.'],
+['T07','Typography & layout','3.8; 7.3(d)','Names of biblical books and Bible normally appear in roman, not italics, when referring to scripture itself.'],
+['T08','Typography & layout','2.11','Check italic punctuation adjacent to a change of font style.'],
+['T09','Typography & layout','1.2','Excessive empty paragraphs: use paragraph spacing where suitable.'],
+['T10','Typography & layout','3.1–3.3','Check capitalization of a historical period or religious proper name.'],
+['T11','Typography & layout','1.2','Check heading hierarchy: a heading level appears to have been skipped.'],
+['E01','Editorial review','Editorial (not MHRA)','Possible sentence fragment: check whether to join to preceding sentence.'],
+['E02','Editorial review','Editorial (not MHRA)','Possible accidental paragraph split: next paragraph starts in lower case.'],
+['E03','Editorial review','Editorial (not MHRA)','Very long paragraph: consider a break at a change of argument.'],
+['E04','Editorial review','Editorial (not MHRA)','Possible adjacent duplicate word.'],
+['E05','Editorial review','Editorial (not MHRA)','Possible missing space after punctuation. Check abbreviations and URLs.'],
+['E06','Editorial review','Editorial (not MHRA)','Possible space before punctuation.'],
+['E07','Editorial review','Editorial (not MHRA)','Repeated punctuation: check if accidental.'],
+['E08','Editorial review','Editorial (not MHRA)','Possible unbalanced parentheses or square brackets.'],
+['E09','Editorial review','Editorial (not MHRA)','Potentially inconsistent spelling or hyphenation of the same term.'],
+['E10','Editorial review','Editorial (not MHRA)','Possible blank or incomplete reference.']
+].forEach(x=>rule_(...x));
+
+function dictionary_(mode){const out=Object.create(null);const add=(a,b,id)=>{if(a!==b)out[a]={b,id};};
+ for(const line of BRITISH_PAIRS.trim().split(/\n/)){const [a,b]=line.trim().split(/\s+/);add(a,b,'S01');if(a.endsWith('or')&&b.endsWith('our'))for(const s of ['s','ed','ing'])add(a+s,b+s,'S01');if(a.endsWith('er')&&b.endsWith('re'))add(a+'s',b+'s','S01');if(a.endsWith('yze')){for(const s of ['s','d','r','rs'])add(a+s,b+s,'S01');add(a.slice(0,-1)+'ing',b.slice(0,-1)+'ing','S01');}}
+ function forms(a,b,id){add(a,b,id);for(const s of ['s','d','r','rs'])add(a+s,b+s,id);add(a.slice(0,-1)+'ing',b.slice(0,-1)+'ing',id);add(a.slice(0,-1)+'ation',b.slice(0,-1)+'ation',id);add(a.slice(0,-1)+'ations',b.slice(0,-1)+'ations',id);}
+ for(const z of new Set(OXFORD_VERBS.trim().split(/\s+/))){const s=z.slice(0,-3)+'ise';forms(mode==='ize'?s:z,mode==='ize'?z:s,'S02');}
+ for(const s of 'advertise advise apprise chastise comprise compromise demise despise devise enterprise excise exercise franchise improvise incise revise supervise surmise surprise televise'.split(' ')){const z=s.slice(0,-3)+'ize';forms(z,s,'S04');}
+ // Some British spellings are optional/context-specific: never auto-suggest them as definite errors.
+ for(const k of ['centered','centering','meter','meters','curb','tire','tires','license','practice','practices','judgment','judgments','medieval','sulfur','sulfate','program','programs','gray','grayish','grayest','grayer','enroll','enrollment','fulfill','fulfillment','distill','appall','appalls','skeptic','skeptics','skepticism','skeptical','acknowledgment','abridgment','luster','caliber','fiber']){if(['fiber','caliber','luster','enroll','enrollment','fulfill','fulfillment','skeptic','skeptics','skepticism','skeptical','gray','grayish'].includes(k))continue;delete out[k];}
+ return out;}
+function case_(a,b){return a===a.toUpperCase()?b.toUpperCase():a[0]===a[0].toUpperCase()?b[0].toUpperCase()+b.slice(1):b;}
+function hash_(s){return s;}
+function mag_(x){return x&&typeof x.magnitude==='number'?x.magnitude:0;}
+function words_(t){return (t.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)||[]).length;}
+function normal_(p){return !p.style.namedStyleType||p.style.namedStyleType==='NORMAL_TEXT';}
+function textEnd_(p){return p.text.replace(/[\s\uFFFC]+$/g,'').length;}
+function plain_(p){return p.text.replace(/\uFFFC/g,'').trim();}
+function quoteInfo_(s){const spans=[],unmatched=[],stack=[];function isLetter(x){return !!x&&/[\p{L}\p{N}]/u.test(x);}for(let i=0;i<s.length;i++){const c=s[i],prev=s[i-1],next=s[i+1];if(c==='‘'||c==='“'){stack.push({a:i,c,depth:stack.length});continue;}if(c==='’'){if(isLetter(prev)&&isLetter(next))continue;if(!stack.some(q=>q.c==='‘'))continue;if(isLetter(prev)&&!isLetter(next)&&/[sS]/.test(prev)&&stack[stack.length-1]?.c!=='‘')continue;const q=stack[stack.length-1];if(q?.c==='‘'){stack.pop();spans.push({...q,b:i+1});}else unmatched.push(i);continue;}if(c==='”'){const q=stack[stack.length-1];if(q?.c==='“'){stack.pop();spans.push({...q,b:i+1});}else unmatched.push(i);}}
+ for(const q of stack){unmatched.push(q.a);spans.push({...q,b:s.length,open:true});}
+ // Straight-quoted strings are protected for spelling, but not treated as reliable nested quotations.
+ const straight=/"[^"\n]+"|(?:^|(?<=[\s(]))'[^'\n]+?'(?=$|[\s.,;:!?)]|\uFFFC)/g;let m;while((m=straight.exec(s)))spans.push({a:m.index,b:m.index+m[0].length,c:m[0][0],depth:0,straight:true});
+ return {spans,unmatched};}
+function styleAt_(p,i){return p.runs.find(r=>r.start<=p.start+i&&r.end>p.start+i);}
+function sameRun_(p,a,b){return p.runs.find(r=>r.start<=p.start+a&&r.end>=p.start+b&&!r.unsafe);}
+function numberWords_(n,ordinal){const ones=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];const ord=['zeroth','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth'];const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];if(n<20)return (ordinal?ord:ones)[n];if(n===100)return ordinal?'hundredth':'one hundred';if(n<100){const t=tens[Math.floor(n/10)],r=n%10;return r?t+'-'+(ordinal?ord:ones)[r]:ordinal?t.slice(0,-1)+'ieth':t;}return null;}
+function audit_(doc,prefs,ignored){const c=doc,all=[],seen=new Set(),skip=new Set(ignored||[]),dict=dictionary_(prefs.spelling),variants={},bibSeen=new Set();
+ function issue(p,id,a,b,fix,detail){if(!RULES[id]||(!prefs.editorial&&RULES[id].group==='Editorial review'))return;if(!Number.isFinite(a)||!Number.isFinite(b))return;a=Math.max(0,a);b=Math.min(textEnd_(p),b);if(b<=a)return;const original=p.text.slice(a,b);if((!original.trim()&&!['T01','T02','T03'].includes(id))||original.includes('\uFFFC')||original.includes('\n'))return;const key=hash_([id,p.ordinal,p.start+a,original,p.text.slice(Math.max(0,a-18),b+18)].join('|'));if(seen.has(key)||skip.has(key))return;seen.add(key);const r=sameRun_(p,a,b);if((typeof fix==='string'&&((p.block||quoteInfo_(p.text).spans.some(q=>a<q.b&&b>q.a))&&!['Q02','Q03','T04','T05','Q12'].includes(id)))||!r||p.unsafe||r.style.link||r.style.italic||r.unsafe||fix===original||typeof fix!=='string')fix=null;all.push({key,id,p,a,b,original,fix,detail:detail||'',context:p.text.slice(Math.max(0,a-65),Math.min(p.text.length,b+65)).replace(/\uFFFC/g,'[note/object]').trim()});}
+ function first(p,id,detail){const m=/\S[^\uFFFC\n]{0,75}/.exec(p.text);if(m)issue(p,id,m.index,m.index+m[0].trimEnd().length,null,detail);}
+ function last(p,id,detail){const end=textEnd_(p);let a=Math.max(0,end-70);while(a<end&&/\s|\uFFFC/.test(p.text[a]))a++;issue(p,id,a,end,null,detail);}
+ for(const p of c.pars){const s=p.text.slice(0,textEnd_(p)),t=s.trim();if(!t)continue;const qi=quoteInfo_(s),urlSpans=[];for(const m of s.matchAll(/(?:https?:\/\/|doi:\s*10\.)[^\s<>\]]+/gi))urlSpans.push([m.index,m.index+m[0].length]);const quote=(a,b)=>qi.spans.some(q=>a<q.b&&b>q.a),url=(a,b)=>urlSpans.some(q=>a<q[1]&&b>q[0]);const protected_=(a,b)=>p.block||quote(a,b)||url(a,b)||p.bib;const isProse=p.kind==='body'&&!p.bib&&!p.inTable&&normal_(p)&&!p.style.bullet;const citation=p.kind==='note'||p.bib;
+ function scan(id,re,fn,opts){opts=opts||{};for(const m of s.matchAll(re)){let a=m.index,b=a+m[0].length;if(!opts.urls&&url(a,b))continue;if(!opts.quoted&&protected_(a,b))continue;const f=fn?fn(m,a,b):null;if(f===false)continue;if(f&&typeof f==='object')issue(p,id,f.a??a,f.b??b,f.fix??null,f.detail);else issue(p,id,a,b,typeof f==='string'?f:null);}}
+ // Quotations: original spellings and other lexical rules are protected.
+ for(const q of qi.spans){if(q.open)continue;const inner=s.slice(q.a+1,q.b-1),n=words_(inner);if(!q.depth&&!p.block&&!p.bib&&n>40)issue(p,p.kind==='note'?'Q19':'Q01',q.a,q.b,null,n+' words in detected quotation');if(!q.depth&&!p.block&&(q.c==='“'||q.c==='"'))issue(p,'Q02',q.a,q.b,'‘'+inner+'’');if(q.depth===1&&q.c==='‘'&&!p.block)issue(p,'Q03',q.a,q.b,'“'+inner+'”');if(p.block&&q.depth===0&&q.c==='“'&&!(q.a===s.search(/\S/)&&q.b===s.length))issue(p,'Q16',q.a,q.b,null);if(!p.block&&q.depth===0&&!q.straight&&/\.$/.test(inner)&&q.b===s.length&&/\b(?:as|of|is|was|were|be|called|termed|described as|the phrase|the word)\s+$/i.test(s.slice(0,q.a)))issue(p,'Q12',q.b-2,q.b,null);if(/\S\|\S|\S\|\s|\s\|\S/.test(inner))issue(p,'Q14',q.a,q.b,null);if((inner.match(/\|/g)||[]).length>1)issue(p,'Q20',q.a,q.b,null);if(!p.block&&!q.depth&&/[.!?]$/.test(inner)&&/^\s*\((?:p{1,2}\.|[A-Z][^)]*\d)/.test(s.slice(q.b)))issue(p,'Q17',q.b-2,q.b,null);if(!p.block&&q.a===s.search(/\S/)&&q.b===s.length&&n>40)issue(p,'Q11',q.a,q.b,null);}
+ for(const a of qi.unmatched)if(!p.block&&!p.bib&&p.kind==='body')issue(p,'Q15',a,a+1,null);
+ if(p.block){let j=p.idx-1,k=p.idx+1;while(j>=0&&!plain_(p.group[j]))j--;while(k<p.group.length&&!plain_(p.group[k]))k++;const prev=p.group[j],next=p.group[k],head=!prev?.block,tail=!next?.block;if(head){const lead=prev&&plain_(prev);if(lead){const end=textEnd_(prev);if(/,$/.test(lead))issue(prev,'Q05',end-1,end,null,'Review the comma before the indented passage: '+lead.slice(-100));else if(!/[.:;!?…]$/.test(lead))last(prev,'Q06');if(j===p.idx-1&&mag_(prev.style.spaceBelow)+mag_(p.style.spaceAbove)<5)first(p,'Q08');}if(mag_(p.style.indentFirstLine)>mag_(p.style.indentStart)+3)first(p,'Q07');if(/^[‘“"']/.test(t)&&words_(t)>20)first(p,'Q04','Check whether mark encloses the entire quotation or opens speech.');if(/^\S+\s+\[[^\]]+\]/.test(t))first(p,'Q18');}if(tail){if(next&&k===p.idx+1&&mag_(p.style.spaceBelow)+mag_(next.style.spaceAbove)<5)last(p,'Q09');if(!/[.!?…][’”\])]*$/.test(t))last(p,'Q10');}}
+ scan('Q13',/(?<![\[.])(?:\.{3}|…)(?![\].])/g,(m,a,b)=>quote(a,b)||p.block?null:false,{quoted:true});
+ scan('T05',/\[\s*\.\s*\.\s*\.\s*\]/g,()=> '[…]',{quoted:true});
+ scan('T04',/["']/g,(m,a)=>url(a,a+1)?false:m[0]==="'"&&/\p{L}/u.test(s[a-1]||'')&&/\p{L}/u.test(s[a+1]||'')?'’':null,{quoted:true});
+ // Punctuation and spelling: only unprotected prose. No silent changes to source texts.
+ scan('P01',/(?<=\S)[ \t]+[–—][ \t]+(?=\S)|(?<=\p{L})—(?=\p{L})|(?<=\p{L})—[ \t]+(?=\p{L})|(?<=\p{L})[ \t]+—(?=\p{L})/gu,m=>m[0]===' — '?false:/\d/.test(s[m.index-1]||'')&&/\d/.test(s[m.index+m[0].length]||'')?false:' — ');
+ scan('P16',/(?<=\p{L})\s*--\s*(?=\p{L})/gu,()=> ' — ');
+ scan('P03',/[,;:]\s*[—–]|[—–]\s*[,;:]/g);
+ scan('P04',/,\s+(?=\()/g,()=> ' ');
+ scan('P05',/\b(?:Dr|Mr|Mrs|Ms|Jr|Sr|St|Mme|Mlle|vols|eds|fols|sigs)\.(?=\s+\S)/g,m=>m[0].slice(0,-1),{quoted:citation});
+ scan('P06',/\b(?:U\.K\.|U\.S\.A\.|U\.S\.|M\.H\.R\.A\.|M\.L\.A\.|P[hH]\.D\.|M\.P[hH]il\.|B\.A\.|M\.A\.)/g,m=>m[0].replace(/\./g,''));
+ scan('P07',/\b(?:e\.\s+g\.|i\.\s+e\.|a\.\s+m\.|p\.\s+m\.|n\.\s+d\.|n\.\s+p\.)/gi,m=>m[0].replace(/\s/g,''),{quoted:citation});
+ scan('P08',/\b(?:Prof|vol|no|ch|fig|ed|trans|rev|cf|ibid)\.(?=[A-Za-z0-9])/gi,m=>m[0]+' ',{quoted:citation});
+ scan('P09',/\b(?:edn\.|eds\.|\d+(?:st|nd|rd|th)\s+ed\.)(?=\s|[,;)]|$)/gi,()=>citation?null:false,{quoted:citation}); // additional citation checks below
+ scan('P10',/\b(?:[A-Z]\.){2,4}(?=\s+[A-Z][a-z])/g,m=>m[0].replace(/\.(?=[A-Z])/g,'. '),{quoted:citation});
+ scan('P11',/\b[\p{L}]+,\s+[\p{L}]+\s+(?:and|or)\s+[\p{L}]+/gu);
+ scan('P12',/\b(?:its|whose|yours|hers|theirs)[’'](?=\s|[.,;:!?])/gi);
+ scan('P13',/\w\s+\([^()]+[.!?]\)(?=\s*$)/g);
+ scan('P14',/^(?:e\.g\.|i\.e\.)/gi,()=>isProse?null:false);
+ scan('P15',/\b(?:historically|particularly|highly|deeply|fully|widely|newly|carefully|closely|extremely|entirely|largely|recently|previously|severely|socially|theologically|psychologically)-[a-z]+\b/gi,m=>m[0].replace('-',' '));
+ if(!p.block&&!p.bib&&p.kind==='body')for(const m of s.matchAll(/\b[A-Za-z]+\b/g)){const a=m.index,b=a+m[0].length,w=m[0],k=w.toLowerCase(),r=styleAt_(p,a);if(protected_(a,b)||r?.style.italic||r?.style.link||w===w.toUpperCase()||!dict[k])continue;const d=dict[k];issue(p,d.id,a,b,case_(w,d.b));}
+ scan('S03',/\b(?:practice[sd]?|practise[sd]?|licen[cs]e[sd]?|program(?:me)?s?|disk|disc|meter|metre)\b/gi,(m)=>isProse&&/^(?:license|licenses|program|programs|disk)$/i.test(m[0])?null:false);
+ // Dates and numerical spans.
+ const month='January|February|March|April|May|June|July|August|September|October|November|December';
+ scan('D01',new RegExp('\\b('+month+')\\s+(\\d{1,2})(?:st|nd|rd|th)?[,]?\\s+(\\d{3,4})\\b','g'),m=>m[2]+' '+m[1]+' '+m[3],{quoted:citation});
+ scan('D01',new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)\\s+('+month+')(?:,)?(\\s+\\d{3,4})?\\b','gi'),m=>m[1]+' '+m[2]+(m[3]||''),{quoted:citation});
+ scan('D01',new RegExp('\\b(\\d{1,2}\\s+(?:'+month+')),\\s*(\\d{3,4})\\b','g'),m=>m[1]+' '+m[2],{quoted:citation});
+ scan('D13',/\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{3,4})\b/g,m=>{const months={Jan:'January',Feb:'February',Mar:'March',Apr:'April',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Sept:'September',Oct:'October',Nov:'November',Dec:'December'};return m[1]+' '+months[m[2]]+' '+m[3];},{quoted:citation});
+ scan('D02',/\b(\d{2}|\d{4})[’']s\b/g,m=>m[1]+'s',{quoted:citation});
+ scan('D03',/\b(\d{1,2})(?:st|nd|rd|th)(?=[ -]centur(?:y|ies)\b)/gi,m=>numberWords_(Number(m[1]),true));
+ scan('D04',/\b(?:ca\.?\s+|circa\s+|c\.(?=\d))(?=\d{3,4}\b)/gi,()=> 'c. ');
+ scan('D05',/\b(?:between|from)\s+\d{3,4}\s*[–-]\s*\d{2,4}\b/gi);
+ scan('P02',/\b(\d{1,4})(\s*[-–]\s*)(\d{1,4})\b/g,m=>m[2]==='–'?false:((citation||m[1].length===4||/\bpp?\.\s*$/.test(s.slice(Math.max(0,m.index-8),m.index)))&& !/\d[-–]\d/.test(s.slice(m.index+m[0].length,m.index+m[0].length+5))?{a:m.index+m[1].length,b:m.index+m[1].length+m[2].length,fix:'–'}:null),{quoted:citation});
+ scan('D06',/\b(\d{3,4})\s*[–-]\s*(\d{3,4}|\d)\b/g,m=>{if(/^\s*(?:BC|BCE)\b/i.test(s.slice(m.index+m[0].length)))return false;const a=+m[1],b=+m[2];if(m[2].length===1)return null;if(b>a&&Math.floor(a/100)===Math.floor(b/100))return m[1]+'–'+m[2].slice(-2);return false;},{quoted:citation});
+ scan('D07',/\b(\d{4})[–-](\d{2})\b/g,m=>Number(m[2])<Number(m[1].slice(-2))?null:false,{quoted:citation});
+ scan('D14',/\b\d{3,4}[–-]\d{1,2}\s+(?:BC|BCE)\b/g,()=>null,{quoted:citation});
+ scan('D09',/\b[1-9],\d{3}\b(?![,.]\d)/g,m=>!p.inTable?m[0].replace(',',''):false,{quoted:citation});
+ scan('D10',/\b[1-9]\d{4,8}\b/g,m=>!p.inTable&&!citation&&isProse?null:false);
+ scan('D11',/\b(?:B\.C\.(?:E\.)?|A\.D\.|C\.E\.|A\.H\.)|\b\d{1,4}\s+AD\b/g,()=>null,{quoted:citation});
+ if(isProse&&!p.block){scan('D08',/\b(?:[1-9]|[1-9]\d|100)\b/g,(m,a,b)=>{const before=s.slice(Math.max(0,a-28),a),after=s.slice(b,b+28);if(/(?:[\d.,:–\-\/]|\b(?:age|aged|chapter|part|volume|vol\.|p\.|pp\.|no\.|fig\.|figure|table|book|section|verse|line|tract|act|scene|at|in|on)\s*)$/i.test(before)||/^(?:\s*(?:[\d.,:–\-\/%]|st\b|nd\b|rd\b|th\b|BC\b|CE\b|years? old|am\b|pm\b|kg\b|cm\b|mm\b|pt\b|mph\b|per cent|January|February|March|April|May|June|July|August|September|October|November|December))/.test(after))return false;return null;});scan('D12',/^\s*\d{1,3}\s+(?=[A-Z]?[a-z])/g);}
+
+// Supplementary Oxford editorial checks; MHRA takes priority.
+if(prefs.hart&&isProse&&!p.block){
+ scan('H01',/\b\d+(?:\.\d+)?\s*%/g,m=>m[0].replace(/\s*%/,' per cent'));
+ scan('H02',/\b(?:[A-Z][a-z]+s)[’'](?=\s+[a-z])/g,()=>null);
+ scan('H03',/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) year old(?=\s+[a-z])/gi,m=>m[0].replace(/ /g,'-'));
+ scan('H04',/\b(?:reeducat\w*|reelect\w*|reenter\w*|reexamin\w*|deemphasiz\w*)\b/gi,m=>m[0].slice(0,2)+'-'+m[0].slice(2));
+ // scan('H05',/\b(?:non fiction|non existent|non verbal)\b/gi,m=>m[0].replace(' ','-'));
+ // scan('H06',/\b(?:firstly)\b/gi,m=>case_(m[0],'first'));
+ // scan('H07',/\b(?:e-mail|web site)\b/gi,m=>case_(m[0],m[0].toLowerCase().replace(/[- ]/,'')));
+}
+ // Footnotes and citations. These rules can inspect citation punctuation but do not alter cited titles.
+ for(const f of p.refs){const a=f.offset,before=p.text.slice(0,a).trimEnd(),after=p.text.slice(a+1).trimStart();if(/^[.,;:!?]/.test(after)){const j=p.text.indexOf(after,a+1);issue(p,'N01',j,j+1,null,'Move actual footnote marker after punctuation manually.');}if(/[—–]$/.test(before)){const j=before.length-1;issue(p,'N02',j,j+1,null,'Move actual footnote marker before dash manually.');}}
+ if(p.kind==='note'&&!p.group.slice(p.idx+1).some(q=>plain_(q))&&!/\.$/.test(t)){const e=textEnd_(p);issue(p,'N03',e-1,e,p.text[e-1]+'.');}
+ if(citation){scan('N04',/\bp\.\s*\d+\s*[-–]\s*\d+|\bpp\.\s*\d+\b(?!\s*[-–,]\s*\d)/g,m=>m[0].startsWith('pp.')?{a:m.index,b:m.index+3,fix:'p.'}:{a:m.index,b:m.index+2,fix:'pp.'},{quoted:true});scan('N05',/\bpp?\.(?=\d)/g,m=>m[0]+' ',{quoted:true});scan('N06',/\bpp?\s+(?=\d)/g,m=>m[0].trim()+'. ',{quoted:true});scan('N17',/\bpp?\.\s*(?=$|[;)])/g,()=>null,{quoted:true});
+ const journal=/,\s*(\d{1,4})(?:\.(\d+(?:[–-]\d+)?))?\s*\((\d{4}(?:[–-]\d{2,4})?)\),\s*(?:(pp?\.)\s*)?(\d{1,5})(?:\s*[–-]\s*(\d{1,5}))?/g;
+ for(const m of s.matchAll(journal)){const a=m.index,b=a+m[0].length;if(!m[4]&&m[6])issue(p,'N07',a,b,null,'Add pp. before article page extent.');if(!m[2])issue(p,'N08',a,b,null);if(!/\bdoi\s*:|https?:\/\/(?:dx\.)?doi\.org\//i.test(s))issue(p,'N09',a,b,null);}
+ scan('N23',/\b\d+\s*\(\d+\)\s*\(\d{4}\)/g,()=>null,{quoted:true});
+ scan('N15',/\(([A-Z][\p{L}. -]{2,40}):\s*[^()]{2,90},\s*\d{4}[a-z]?\)/gu,()=>null,{quoted:true});
+ scan('N16',/\b(?:op\.\s*cit\.|loc\.\s*cit\.)/gi,()=>null,{quoted:true});
+ scan('N22',/\b(?:edited by|translated by|trans\.\s+(?!by\b)[A-Z]|ed\.\s+(?!by\b)[A-Z])/g,()=>null,{quoted:true});
+ scan('N24',/\b(?:folio|folios|fols\.|fol\s+\d)\b/gi,()=>null,{quoted:true});
+ scan('N25',/\b(?:Vol\.|Volume|vol\.)\s+\d+\b/g,()=>null,{quoted:true});scan('N26',/\bet\s+al\./gi,()=>null,{quoted:true});
+ // Candidate book title: between author comma and publisher/year, with no italic run.
+ const book=/^[^,]{3,70},\s*([^,()‘“][^()]{5,140})\s+\([^()]*\b\d{4}\b[^()]*\)/.exec(s);if(book){const title=book[1].trim(),a=s.indexOf(title);if(a>=0&&!p.runs.some(r=>r.start<p.start+a+title.length&&r.end>p.start+a&&r.style.italic)&&!/[‘’“”]/.test(title))issue(p,'N21',a,a+title.length,null);}
+ }
+ scan('N10',/\bdoi\s*:\s*(?=10\.\d{4,9}\/)/gi,m=>m[0]==='doi:'?false:'doi:',{quoted:true,urls:true});
+ scan('N11',/https?:\/\/(?:dx\.)?doi\.org\/10\.\d{4,9}\/[^\s<>\]]+/gi,()=>null,{quoted:true,urls:true});
+ scan('N12',/<(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)\S+>|\bdoi:\S+\s+\[accessed [^\]]+\]/gi,()=>null,{quoted:true,urls:true});
+ if(citation)for(const m of s.matchAll(/https?:\/\/[^\s<>\]]+/gi)){if(/https?:\/\/(?:dx\.)?doi\.org\//i.test(m[0]))continue;const a=m.index,b=a+m[0].length;if(s[a-1]!=='<'||s[b]!=='>')issue(p,'N13',a,b,null);if(!/\[accessed\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}\]/i.test(s.slice(b,b+90)))issue(p,'N14',a,b,null);}
+ const bible='Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Matt\\.|Mark|Luke|John|Acts|Romans|Rom\\.|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|Wisdom|Sirach|Ecclesiasticus|Tobit|Judith|Maccabees|Esdras|Baruch';
+ scan('N18',new RegExp('\\b(?:[123]\\s+)?(?:'+bible+')\\s+\\d{1,3}:\\d{1,3}\\b','g'),()=>null,{quoted:citation});scan('N19',new RegExp('\\b[123]\\s+(?:Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John|Maccabees|Esdras)\\s+\\d','g'),()=>null,{quoted:citation});
+ scan('N20',/\([A-Z][a-z]+\s+\d{4}[a-z]?,\s*\d+\)/g);
+ // Bibliography: detect only likely entries; subsections and labels not automatically edited.
+ if(p.bib&&t.length>40&&!/^HEADING_/.test(p.style.namedStyleType||'')){const prior=p.group[p.idx-1];if(/^[A-Z][\p{L}’'-]+\s+[A-Z][\p{L}’'-]+,/u.test(t))first(p,'B01');if(prior?.bib&&/^[A-Z][\p{L}’'-]+,/u.test(plain_(prior))&&/^[A-Z][\p{L}’'-]+,/u.test(t)){const a=plain_(prior).split(',')[0],b=t.split(',')[0];if(a.localeCompare(b,'en',{sensitivity:'base'})>0)first(p,'B02',a+' → '+b);}if(/\.$/.test(t)&&!/(?:etc|ed|trans|vol|no|p|pp|ibid|n\.d|n\.p)\.$/i.test(t))last(p,'B03');if(mag_(p.style.indentStart)-mag_(p.style.indentFirstLine)<8)first(p,'B04');const k=t.toLowerCase().replace(/\s+/g,' ').replace(/[.]+$/,'');if(bibSeen.has(k))first(p,'B05');bibSeen.add(k);}
+ // Typography and editorial: review signals, not an assertion of grammatical error.
+ scan('T01',/(?<=\S) {2,}(?=\S)/g,()=>p.inTable?false:' ');
+ scan('T02',/\t+/g,()=>isProse?null:false);
+ scan('T03',/^ {2,}(?=\S)/g,()=>isProse?null:false);
+ scan('T06',/\b(?:sine qua non|prima facie|ipso facto|vis-à-vis|sturm und drang|ad hoc|a priori|a posteriori)\b/gi,(m,a)=>styleAt_(p,a)?.style.italic?false:null);
+ scan('T07',new RegExp('\\b(?:Bible|'+bible+')\\b','g'),(m,a)=>styleAt_(p,a)?.style.italic?null:false,{quoted:true});
+ for(const r of p.runs){if(r.style.italic&&/^[,.;:!?]\s*$/.test(r.text)){const a=r.start-p.start;issue(p,'T08',a,a+r.text.trimEnd().length,null);}}
+ scan('T10',/\b(?:victorian|georgian|hanoverian|elizabethan|renaissance|middle ages|new testament|old testament|roman catholic)\b/g,()=>null);
+ if(prefs.editorial&&isProse&&!p.block){scan('E01',/^(?:With the additional qualifier|Namely,|Such as\b|Including\b|In particular,?\s+(?:the|that)\b)[^.!?]+[.!?]/g);const prev=p.group[p.idx-1];if(prev&&plain_(prev)&&!/[-–—:]$/.test(plain_(prev))&&/^[a-z]/.test(t)&&!/^\w+:\/\//.test(t))first(p,'E02');if(words_(t)>240)first(p,'E03',words_(t)+' words in paragraph');}
+ scan('E04',/\b([A-Za-z]{2,})\s+\1\b/gi,m=>/^(?:had|that|very|bye|no)$/i.test(m[1])?null:null);
+ scan('E05',/(?<=[a-z])[,;:](?=[a-zA-Z])/g,()=>null);
+ scan('E06',/\s+[,;!?](?=\s|$)/g,()=>null);
+ scan('E07',/[,:;]{2,}|[!?]{2,}/g,()=>null);
+ if(!p.block&&!p.bib&&!p.inTable){const opens=(s.match(/\(/g)||[]).length,closes=(s.match(/\)/g)||[]).length,bs=(s.match(/\[/g)||[]).length,be=(s.match(/\]/g)||[]).length;if(opens!==closes||bs!==be)first(p,'E08');}
+ if(citation&&/(?:\bpp?\.\s*$|\bdoi:\s*$|\baccessed\s*\]\s*$)/i.test(t))last(p,'E10');
+ }
+ // Cross-paragraph checks.
+ for(const g of c.streams){let blank=0,heading=0;for(const p of g){if(!plain_(p)){blank++;continue;}if(blank>=2&&p.kind==='body'&&!p.inTable)first(p,'T09',blank+' preceding blank paragraphs');blank=0;const m=/^HEADING_(\d)$/.exec(p.style.namedStyleType||'');if(m){const h=+m[1];if(heading&&h>heading+1)first(p,'T11','Previous heading level '+heading+'; current '+h);heading=h;}}}
+ // Detect variant hyphenation only when both forms occur in author prose.
+ const families=[['psychobiography','psycho-biography'],['psychoanalysis','psycho-analysis'],['psychobiographical','psycho-biographical'],['psychoanalytic','psycho-analytic'],['psychohistory','psycho-history'],['overbearing','over-bearing'],['nonetheless','none the less'],['centrepiece','centre-piece'],['upbringing','up-bringing']];
+ if(prefs.editorial)for(const family of families){const hits=family.map(()=>[]);for(const p of c.pars){if(p.kind!=='body'||p.block||p.bib)continue;const q=quoteInfo_(p.text);family.forEach((v,i)=>{const re=new RegExp('\\b'+v+'\\b','gi');for(const m of p.text.matchAll(re))if(!q.spans.some(x=>m.index<x.b&&m.index+m[0].length>x.a))hits[i].push([p,m]);});}if(hits.every(h=>h.length)){const loser=hits[0].length>=hits[1].length?1:0;for(const [p,m] of hits[loser])issue(p,'E09',m.index,m.index+m[0].length,null,'Also found '+family[1-loser]+'; choose consistent usage.');}}
+ all.sort((a,b)=>a.p.ordinal-b.p.ordinal||a.a-b.a||a.id.localeCompare(b.id));return {all,collection:c};}
+
+
+rule_('H01','Hart’s Rules','Oxford editorial convention','In general running text, consider “per cent” rather than the percent symbol; retain symbols in statistical material.');
+rule_('H02','Hart’s Rules','Oxford editorial convention','Review the possessive of a singular personal name ending in s: an additional s is often appropriate. Check classical names, plurals and pronunciation.');
+rule_('H03','Hart’s Rules','Oxford editorial convention','Hyphenate an age expression when it functions as a compound adjective before a noun.');
+rule_('H04','Hart’s Rules','Oxford editorial convention','Consider a hyphen at this prefix boundary to avoid consecutive vowels or ambiguity.');
+rule_('H05','Hart’s Rules','Oxford editorial convention','Check the hyphenation of this non- compound against your chosen dictionary.');
+rule_('H06','Hart’s Rules','Oxford editorial convention','Consider “first” instead of “firstly” in enumerating points.');
+rule_('H07','Hart’s Rules','Oxford editorial convention','Review modern closed spelling of this computing term; retain house style or source spelling if different.');
+GROUPS.push('Hart’s Rules');
+
+const $=id=>document.getElementById(id);
+const palette={'All':['#dce6df','#9eafa3'],'Quotations':['#fbe39b','#c8a64d'],'Punctuation':['#ffc7bc','#d48a7d'],'Spelling':['#c5e8ff','#80b9de'],'Dates & numbers':['#e4d7fa','#b09ad2'],'Notes & citations':['#c7ead5','#75b092'],'Bibliography':['#f8d7ec','#c98eb1'],'Typography & layout':['#f6d9ae','#c6a46c'],'Editorial review':['#e0e5e4','#a6b0ac'],'Hart’s Rules':['#c7e9ec','#6aaeb5']};
+const names={'All':'All findings','Typography & layout':'Formatting & typography','Notes & citations':'Notes & citations'};
+let doc=null,issues=[],visible=[],active='All',selected=null,dismissed=new Set(),history=[],edits=0,loadToken=0,objectURLs=[];
+const E=(tag,c,txt)=>{let n=document.createElement(tag);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
+function color(el,group){let [bg,edge]=palette[group]||palette.All;el.style.setProperty('--hit',bg);el.style.setProperty('--edge',edge)}
+function swatch(group){let n=E('span','swatch');color(n,group);n.setAttribute('aria-hidden','true');return n}
+function prefs(){return {spelling:$('spelling').value,editorial:$('editorial').checked,hart:$('hart').checked}}
+function setStatus(s){$('status').textContent=s}
+function error(s){$('error').textContent=s||'';$('error').hidden=!s}
+function closePop(){selected=null;$('popover').hidden=true;document.querySelectorAll('.finding.selected').forEach(x=>x.classList.remove('selected'));updateNav()}
+function filter(){if(active==='Hart’s Rules'&&!prefs().hart)active='All';visible=issues.filter(i=>active==='All'||RULES[i.id].group===active)}
+function scan(){if(!doc){issues=[];filter();return}issues=audit_(doc.collection,prefs(),[...dismissed]).all;filter()}
+function renderFilters(){let list=$('filters');list.replaceChildren();for(let g of GROUPS){if(g==='Hart’s Rules'&&!prefs().hart)continue;let n=E('button','filter'+(active===g?' active':''));n.type='button';n.setAttribute('aria-pressed',String(active===g));n.append(swatch(g),E('span','',names[g]||g),E('span','count',doc?String(g==='All'?issues.length:issues.filter(i=>RULES[i.id].group===g).length):'–'));n.onclick=()=>{active=g;closePop();filter();renderAll(true)};list.append(n)}}
+function formatAction(i){return ({N21:['italic','Italicize this title'],T07:['roman','Set in roman type'],B04:['indent','Apply hanging indent']})[i.id]||null}
+function editable(i){return doc.canEdit(i.p,i.a,i.b)}
+function renderStats(){let node=$('stats');node.hidden=!doc;node.replaceChildren();if(!doc)return;for(let [value,label,cl] of [[issues.length,'findings','amber'],[issues.filter(i=>i.fix!==null||formatAction(i)).length,'suggested fixes',''],[edits,'edits applied','green'],[dismissed.size,'dismissed','']]){let n=E('span','stat '+cl);n.append(E('strong','',String(value)),document.createTextNode(' '+label));node.append(n)}$('download').disabled=false;$('undo').disabled=!history.length;$('restore').hidden=!dismissed.size;$('navigate').hidden=false;
+ $('hint').textContent=issues.length?'Click any highlighted passage to review it.':'No findings detected by the enabled checks.';}
+function applyStyle(el,s){if(s.bold)el.style.fontWeight='bold';if(s.italic)el.style.fontStyle='italic';if(s.size)el.style.fontSize=s.size+'pt';if(s.font)el.style.fontFamily='"'+s.font.replace(/["\\]/g,'')+'",serif';if(s.color)el.style.color=s.color;if(s.smallCaps)el.style.fontVariant='small-caps';if(s.caps)el.style.textTransform='uppercase';if(s.underline||s.strike)el.style.textDecoration=[s.underline?'underline':'',s.strike?'line-through':''].filter(Boolean).join(' ');if(s.baseline==='superscript'){el.style.verticalAlign='super';el.style.fontSize='.75em'}else if(s.baseline==='subscript'){el.style.verticalAlign='sub';el.style.fontSize='.75em'}if(s.originalHighlight&&/^(yellow|green|cyan|magenta|blue|red|darkBlue|darkCyan|darkGreen|darkMagenta|darkRed|darkYellow|darkGray|lightGray|black|white)$/i.test(s.originalHighlight))el.style.backgroundColor=s.originalHighlight}
+function renderItem(p,n,out,hits){let span=E('span');applyStyle(span,n.style);if(n.obj){let o=n.obj;if(o.kind==='ref'){let sup=E('sup','',String(o.num));sup.title=(o.type==='footnote'?'Footnote ':'Endnote ')+o.num;span.append(sup)}else if(o.kind==='break'||o.kind==='page')span.append(E(o.kind==='break'?'br':'span',o.kind==='page'?'page-break':''));else if(o.kind==='tab')span.textContent='\t';else if(o.url){let im=E('img');im.src=o.url;im.alt='Embedded illustration';span.append(im)}else span.append(E('span','object-placeholder','Embedded object (retained in export)'));out.append(span);return}
+ let edges=new Set([n.start,n.end]);for(let i of hits){if(i.a<n.end&&i.b>n.start){edges.add(Math.max(i.a,n.start));edges.add(Math.min(i.b,n.end))}}let b=[...edges].sort((a,b)=>a-b);for(let k=0;k<b.length-1;k++){let a=b[k],z=b[k+1],txt=p.text.slice(a,z),found=hits.filter(i=>i.a<z&&i.b>a);
+ if(!found.length){span.append(document.createTextNode(txt));continue}let m=E('mark','finding',txt);m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label',RULES[found[0].id].group+': '+txt);color(m,RULES[found[0].id].group);m.dataset.keys=found.map(i=>issues.indexOf(i)).join(',');m.title=found.map(i=>RULES[i.id].message).join(' | ');m.onclick=e=>{e.stopPropagation();showFinding(found[0],m,found)};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showFinding(found[0],m,found)}};span.append(m)}out.append(span)}
+function para(p,hits){let s=p.style,tag=/^HEADING_[1-9]$/.test(s.namedStyleType||'')?'h'+Math.min(3,+s.namedStyleType.slice(-1)):'p',n=E(tag);n.dataset.para=p.ordinal;applyStyle(n,s);if(s.align)n.style.textAlign=s.align;if(s.indentStart)n.style.marginLeft=s.indentStart.magnitude+'pt';if(s.indentEnd)n.style.marginRight=s.indentEnd.magnitude+'pt';if(s.indentDelta)n.style.textIndent=s.indentDelta+'pt';if(s.spaceAbove)n.style.marginTop=s.spaceAbove.magnitude+'pt';if(s.spaceBelow)n.style.marginBottom=s.spaceBelow.magnitude+'pt';if(s.lineHeight)n.style.lineHeight=s.lineHeight;if(s.bullet)n.append(document.createTextNode('• '));for(let item of p.items)renderItem(p,item,n,hits);if(!p.items.length)n.append(E('br'));return n}
+function buildPreview(){let paper=E('article','paper'),byP=new Map();for(let i of visible){if(!byP.has(i.p))byP.set(i.p,[]);byP.get(i.p).push(i)}
+ const c=doc.collection;function walk(root,target){for(let el of Array.from(root.children||[])){let local=el.localName;if(local==='p'){let p=c.byEl.get(el);if(p)target.append(para(p,byP.get(p)||[]))}
+ else if(local==='tbl'){let table=E('table');walk(el,table);target.append(table)}else if(local==='tr'){let tr=E('tr');walk(el,tr);target.append(tr)}else if(local==='tc'){let td=E('td');walk(el,td);target.append(td)}else if(['sdt','sdtContent','customXml'].includes(local))walk(el,target)}}
+ walk(c.body,paper);
+ for(let group of c.streams){let p=group[0];if(!p||p.kind==='body')continue;let block=E('section','note-block');block.append(E('div','part-heading',p.label));for(let q of group)block.append(para(q,byP.get(q)||[]));paper.append(block)}return paper}
+function renderAll(keep=false){let vp=$('viewport'),scroll=keep?vp.scrollTop:0;renderFilters();renderStats();$('list').replaceChildren();$('findingsDetails').hidden=!doc||!visible.length;if(doc){vp.classList.remove('empty');vp.replaceChildren(buildPreview());vp.scrollTop=scroll;for(let i of visible.slice(0,1000)){let b=E('button');b.append(swatch(RULES[i.id].group),E('span','',i.original.trim()||'[spacing]'));b.title=RULES[i.id].message;b.onclick=()=>jump(i);$('list').append(b)}}else{vp.className='empty';let n=E('div','empty-inner');n.append(E('span','empty-symbol','¶'),document.createTextNode('Upload a Word document to review spelling, punctuation, quotations, citations, and formatting.'));vp.replaceChildren(n);$('download').disabled=true;$('undo').disabled=true;$('navigate').hidden=true;$('hint').textContent='Click any highlighted passage to review it.'}updateNav()}
+function updateNav(){let idx=visible.indexOf(selected);$('position').textContent=(idx+1)+' / '+visible.length;$('next').disabled=!visible.length;$('prev').disabled=!visible.length}
+function elementsFor(i){let j=issues.indexOf(i);return [...document.querySelectorAll('.finding')].filter(n=>n.dataset.keys.split(',').includes(String(j)))}
+function jump(i){if(!i)return;let el=elementsFor(i)[0];if(!el)return;el.scrollIntoView({block:'center',behavior:'instant'});showFinding(i,el)}
+function move(delta){if(!visible.length)return;let idx=visible.indexOf(selected);jump(visible[(idx===-1?(delta>0?0:visible.length-1):((idx+delta+visible.length)%visible.length))])}
+function source(i){const r=RULES[i.id];return r.group==='Hart’s Rules'?'Supplementary Oxford editorial check':r.group==='Editorial review'?'Editorial review · not an MHRA rule':'MHRA 4th edition · § '+r.ref}
+function placePop(anchor){let pop=$('popover'),rect=anchor.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=Math.min(Math.max(12,rect.left),innerWidth-w-12),y=rect.bottom+9;if(y+h>innerHeight-12)y=rect.top-h-9;if(y<12)y=Math.max(12,innerHeight-h-12);pop.style.left=x+'px';pop.style.top=y+'px'}
+function showFinding(i,anchor,overlap){selected=i;updateNav();document.querySelectorAll('.finding.selected').forEach(n=>n.classList.remove('selected'));elementsFor(i).forEach(n=>n.classList.add('selected'));
+ let pop=$('popover'),root=$('popContent'),r=RULES[i.id];root.replaceChildren();let top=E('div','pop-top'),cat=E('strong');cat.append(swatch(r.group),document.createTextNode(r.group));let x=E('button','close','×');x.setAttribute('aria-label','Close finding');x.onclick=closePop;top.append(cat,x);root.append(top,E('p','source',source(i)),E('h3','',i.fix!==null||formatAction(i)?'Suggested correction':'Review this passage'),E('p','',r.message));if(i.detail)root.append(E('p','',i.detail));
+ root.append(E('label','','In your document'),E('div','original',i.original));
+ let action=formatAction(i),can=editable(i);if(can){let l=E('label','',i.fix!==null?'Suggested replacement (editable)':'Edit text manually');l.htmlFor='replacement';let input=E('textarea');input.id='replacement';input.rows=2;input.value=i.fix!==null?i.fix:i.original;root.append(l,input);let actions=E('div','pop-actions'),apply=E('button','primary','Apply replacement');apply.onclick=()=>makeEdit(i,()=>doc.replace(i.p,i.a,i.b,input.value));actions.append(apply);if(action){let b=E('button','secondary',action[1]);b.onclick=()=>makeEdit(i,()=>doc.format(i.p,i.a,i.b,action[0]));actions.append(b)}let ignore=E('button','secondary','Dismiss');ignore.onclick=()=>dismiss(i);actions.append(ignore);root.append(actions);if(i.fix===null&&!action)root.append(E('p','source','No automatic correction: confirm the context or type your own replacement.'))}
+ else{root.append(E('p','notice','This selection includes protected or non-text content. Review it in Word; this checker will not modify it.'));let ignore=E('button','secondary','Dismiss');ignore.onclick=()=>dismiss(i);root.append(ignore)}
+ let nearby=overlap||visible.filter(q=>q.p===i.p&&q.a<i.b&&q.b>i.a);let other=nearby.filter(q=>q!==i);if(other.length){root.append(E('p','source','Other findings in this selection'));let list=E('div','other-list');for(let q of other){let b=E('button','',RULES[q.id].group+' · '+RULES[q.id].message);b.onclick=()=>showFinding(q,anchor,nearby);list.append(b)}root.append(list)}
+ pop.hidden=false;placePop(anchor)}
+function snapshot(i){return {part:i.p.part,xml:new XMLSerializer().serializeToString(doc.parts.get(i.p.part)),dirty:doc.dirty.has(i.p.part),edits,dismissed:new Set(dismissed)}}
+function makeEdit(i,func){try{let s=snapshot(i),scroll=$('viewport').scrollTop;if(!func()){setStatus('No text change.');return}history.push(s);edits++;closePop();scan();renderAll(true);$('viewport').scrollTop=scroll;setStatus('Edit applied.');error('')}catch(e){error(e.message);setStatus('No edit applied.');}}
+function dismiss(i){dismissed.add(i.key);closePop();scan();renderAll(true);setStatus('Finding dismissed.')}
+$('undo').onclick=()=>{let h=history.pop();if(!h)return;doc.parts.set(h.part,new DOMParser().parseFromString(h.xml,'application/xml'));if(!h.dirty)doc.dirty.delete(h.part);edits=h.edits;dismissed=h.dismissed;doc.refresh();closePop();scan();renderAll(true);setStatus('Last edit undone.')}
+$('restore').onclick=()=>{dismissed.clear();scan();renderAll(true);setStatus('Dismissed findings restored.')}
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);for(let id of ['editorial','hart','spelling'])$(id).onchange=()=>{closePop();scan();renderAll(true)}
+async function open(file){if(!file)return;let token=++loadToken;error('');if(file.size>100*1024*1024){error('Please choose a document smaller than 100 MB.');return}if(!/\.docx$/i.test(file.name)){error('Save your file as a Word .docx document before uploading.');return}if(edits&&!confirm('Replace the current document? Download your edited copy first if you need it.'))return;
+ setStatus('Reading and checking document…');$('upload').disabled=true;try{let next=await WordDocument.open(await file.arrayBuffer(),file.name);if(token!==loadToken)return;doc?.dispose();doc=next;history=[];edits=0;dismissed.clear();active='All';scan();closePop();$('fileName').textContent=file.name;$('fileHint').textContent=doc.collection.pars.length+' paragraphs · Word document';$('clear').hidden=false;renderAll();setStatus('Ready to review.')}catch(e){error(e.message||'Could not open the document.');setStatus('')}finally{$('upload').disabled=false;$('file').value=''}}
+$('upload').onclick=()=>$('file').click();$('file').onchange=e=>open(e.target.files[0]);$('example').onclick=async()=>open(new File([sampleDocument()],'Example research document.docx'));
+$('clear').onclick=()=>{if(edits&&!confirm('Clear this document and unsaved edits?'))return;loadToken++;doc?.dispose();doc=null;issues=[];visible=[];history=[];edits=0;dismissed.clear();active='All';closePop();$('fileName').textContent='Choose a Word document or drag it here';$('fileHint').textContent='Microsoft Word (.docx)';$('clear').hidden=true;$('restore').hidden=true;error('');setStatus('');renderAll()};
+$('download').onclick=()=>{if(!doc)return;try{let url=URL.createObjectURL(doc.download()),a=E('a');a.href=url;a.download=doc.name.replace(/\.docx$/i,'')+' - edited.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);setStatus('Edited document downloaded.')}catch(e){error(e.message)}};
+let dz=$('dropZone');for(let ev of ['dragenter','dragover'])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('dragging')});for(let ev of ['dragleave','drop'])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('dragging')});dz.addEventListener('drop',e=>open(e.dataTransfer.files[0]));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});document.addEventListener('pointerdown',e=>{if(!$('popover').hidden&&!$('popover').contains(e.target)&&!e.target.closest('.finding')&&!e.target.closest('.navbtns')&&!e.target.closest('#list'))closePop()});window.addEventListener('resize',closePop);$('viewport').addEventListener('scroll',()=>{if(selected){let anchor=elementsFor(selected)[0];if(anchor)placePop(anchor)}});
+renderAll();
+
+</script></body></html>
